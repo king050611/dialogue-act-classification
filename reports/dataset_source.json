@@ -1,0 +1,101 @@
+{
+  "dataset": "DailyDialog",
+  "repository": "roskoN/dailydialog",
+  "revision": "5214b2a66405abf87fd229e5c1007985501ffe3e",
+  "source_url": "https://huggingface.co/datasets/roskoN/dailydialog/tree/5214b2a66405abf87fd229e5c1007985501ffe3e",
+  "paper": "https://aclanthology.org/I17-1099/",
+  "license": "CC-BY-NC-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_evidence": "https://huggingface.co/datasets/roskoN/dailydialog/blob/5214b2a66405abf87fd229e5c1007985501ffe3e/README.md",
+  "access_date": "2026-11-14T10:33:37.568574+08:00",
+  "files": [
+    {
+      "filename": "train.zip",
+      "bytes": 1935190,
+      "sha256": "c5179ab5a9a86a77b9d29114087c6b82cc4cb366abea25a43a0c24be761133f7",
+      "crc_valid": true,
+      "members": [
+        "train/",
+        "train/dialogues_act_train.txt",
+        "train/dialogues_emotion_train.txt",
+        "train/dialogues_train.txt"
+      ],
+      "checked_files": {
+        "dialogues": {
+          "member": "train/dialogues_train.txt",
+          "lines": 11118,
+          "utf8_readable": true
+        },
+        "acts": {
+          "member": "train/dialogues_act_train.txt",
+          "lines": 11118,
+          "utf8_readable": true
+        },
+        "emotions": {
+          "member": "train/dialogues_emotion_train.txt",
+          "lines": 11118,
+          "utf8_readable": true
+        }
+      }
+    },
+    {
+      "filename": "validation.zip",
+      "bytes": 180450,
+      "sha256": "1dbcb00a0b4fe709788ce6604b561ba76557c88fe41f049d7899287838f0ec6a",
+      "crc_valid": true,
+      "members": [
+        "validation/",
+        "validation/dialogues_act_validation.txt",
+        "validation/dialogues_emotion_validation.txt",
+        "validation/dialogues_validation.txt"
+      ],
+      "checked_files": {
+        "dialogues": {
+          "member": "validation/dialogues_validation.txt",
+          "lines": 1000,
+          "utf8_readable": true
+        },
+        "acts": {
+          "member": "validation/dialogues_act_validation.txt",
+          "lines": 1000,
+          "utf8_readable": true
+        },
+        "emotions": {
+          "member": "validation/dialogues_emotion_validation.txt",
+          "lines": 1000,
+          "utf8_readable": true
+        }
+      }
+    },
+    {
+      "filename": "test.zip",
+      "bytes": 178601,
+      "sha256": "cfffc0bab93a3697c2562a9ee35c4533f0de2a93e86a4e4d3ea45cbde4bea00f",
+      "crc_valid": true,
+      "members": [
+        "test/",
+        "test/dialogues_act_test.txt",
+        "test/dialogues_emotion_test.txt",
+        "test/dialogues_test.txt"
+      ],
+      "checked_files": {
+        "dialogues": {
+          "member": "test/dialogues_test.txt",
+          "lines": 1000,
+          "utf8_readable": true
+        },
+        "acts": {
+          "member": "test/dialogues_act_test.txt",
+          "lines": 1000,
+          "utf8_readable": true
+        },
+        "emotions": {
+          "member": "test/dialogues_emotion_test.txt",
+          "lines": 1000,
+          "utf8_readable": true
+        }
+      }
+    }
+  ],
+  "last_verified_at": "2026-11-14T10:42:30.951136+08:00"
+}
