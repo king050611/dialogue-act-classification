@@ -1,8 +1,72 @@
 # Dialogue Act Classification（对话行为分类）
 
-当前进度：**Step 1 — 项目初始化与数据集准备已完成**。
+当前进度：**Stage 1 数据层验收与 Stage 2.1 SVM Context-free Baseline**。
 
-本项目的研究目标是比较不同模型的对话行为分类效果，并研究对话上下文的影响。第一步只准备工程环境和原始数据，尚未训练 SVM、LSTM 或 BERT，也没有分类准确率结果。
+本项目比较 SVM、LSTM 和 BERT 的对话行为分类效果，并研究上下文的影响。本轮补齐逐句数据层、统一评估和完整 SVM 实验，暂不实现 LSTM、BERT 或上下文模型。下方保留最初 Step 1 的准备记录。
+
+## 本轮运行与复现
+
+继续使用电脑已有 Python 3.13.7 和 VS Code；只在项目 `.venv` 安装所需依赖。在项目根目录运行：
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe scripts/validate_data.py
+.\.venv\Scripts\python.exe scripts/train_svm.py
+.\.venv\Scripts\python.exe scripts/predict_svm.py "Can you help me?" "I promise I will come."
+```
+
+已有原始包时全程可离线运行；缺少原始包时先运行原有 `src/download_data.py`。`验收Step1.bat` 仍只进行最初的 ZIP 检查，完整数据层验收使用 `scripts/validate_data.py`。
+
+数据加载保留官方三个 split，不重新随机划分。统一映射为原始标签 1→0 Inform、2→1 Question、3→2 Directive、4→3 Commissive。每条 JSONL 样本包含 `dialogue_id`、`utterance_id`、`text`、`label`、`split`；前两项分别包含 split/原始行号及 1-based 句子位置。只去除分隔符边界空白，保留原始大小写、标点、缩写和文本内部空白。空句、非法标签及数量不一致均抛错定位，不静默跳过。
+
+`validate_data.py` 对原 ZIP 核验 SHA-256/CRC，检查文本/行为/情绪逐句对齐，生成 `data/processed/{train,validation,test}.jsonl` 并回读比对，同时输出精确重复、类别/长度统计和图表。训练脚本从同一严格原始加载接口读取，避免直接信任可能过期的预处理文件。
+
+### 模块职责
+
+| 文件 | 职责 |
+|---|---|
+| `src/data/__init__.py` | 唯一标签映射、严格解析、原始读取、JSONL 写出 |
+| `src/data/audit.py` | 真实统计、官方划分重复审计、数据报告及分布图 |
+| `src/models/svm.py` | 集中超参数、TF-IDF/LinearSVC Pipeline、保存加载和预测 |
+| `src/evaluation/__init__.py` | 通用指标、JSON/CSV 与逐样本预测导出 |
+| `src/evaluation/plots.py` | 混淆矩阵 PNG；与数值评估分离 |
+| `scripts/validate_data.py` | 数据层验收入口 |
+| `scripts/train_svm.py` | 12 组验证实验、冻结配置、一次测试评估 |
+| `scripts/predict_svm.py` | 加载已有模型推理 |
+| `tests/test_*.py` | 数据、评估与模型的行为测试 |
+
+### 模型与指标
+
+严格无上下文：只用当前句子的 text；不输入对话 ID、位置、情绪或历史标签。TF-IDF 只在 train 上拟合；验证/测试仅 transform/predict。单一 Pipeline 保存特征与分类器，joblib 同时保存映射、配置与版本信息。只加载本地可信模型文件。
+
+初始配置为 C=1.0、(1,2) n-grams、无类别权重，包含在 12 组搜索内。搜索 C={0.1,1,10} × n-grams={(1,1),(1,2)} × weight={None,balanced}，以验证 Macro F1 最大者为准。同分优先 unigram、无类别权重、较小 C。选定模型保留 train-only 拟合状态，不合并验证集重训。先保存冻结配置与模型，再进行一次最终测试预测。
+
+TF-IDF 默认分词会丢弃单字符和标点。本轮使用 `\w+(?:['’]\w+)*|[^\w\s]` 保留单字符、缩写和标点，不移除停用词；原数据的带空格缩写不进行人工拼接。其余参数集中定义在 SVMConfig，保持计划给定值。
+
+评估主指标为 **Macro F1**，辅助指标为 Accuracy、Weighted F1。统一输出 Macro Precision/Recall、Micro F1、四类 Precision/Recall/F1/Support 和 4×4 混淆矩阵，即使某类未被预测也保留结果，零分母置 0。
+
+### 成果位置
+
+2026-12-05 完整 E01 已运行：12 组验证实验完成，最佳验证 Macro F1 为 **0.742164**，选中 C=1.0、(1,2) n-grams、balanced。最终测试 Accuracy=**0.810078**、Macro Precision=**0.737776**、Macro Recall=**0.742395**、Macro F1=**0.740005**、Weighted F1=**0.810507**。17 项测试通过，全部 8,069 条验证样本保存/加载预测一致。完整数值以 JSON/CSV 为准。
+
+- 数据报告、完整统计及两张分布图：`reports/data/`。
+- 英文实验报告：`reports/experiments/E01_svm/experiment_summary.md`。
+- 12 组结果：`reports/experiments/E01_svm/validation_results.csv`。
+- 冻结配置、数据/源码 SHA-256、Git 基础提交及 dirty 状态、依赖与计时：`config.json`。
+- 最终测试指标、逐类报告、逐句预测、混淆矩阵：同目录的 `metrics.json`、`classification_report.csv`、`predictions.csv`、`confusion_matrix.png`。
+- 保存前后验证集预测一致性证据：`run_verification.json`。
+- 已拟合模型：`artifacts/svm/model.joblib`；模型权重、预处理数据、虚拟环境和绘图缓存已忽略，不直接纳入 Git。
+
+复现实验将重新进行 12 组训练和最终测试评估。需要保留原结果时使用新路径：
+
+```powershell
+.\.venv\Scripts\python.exe scripts/train_svm.py --output reports/experiments/E01_reproduction --artifacts artifacts/svm_reproduction
+```
+
+**数据局限：**官方数据存在跨集精确重复对话，未擅自去重；数据报告分别统计单句和完整对话重叠。这可能使分数偏乐观，未覆盖语义近似重复。
+
+## Step 1 初始准备记录
 
 ## 第一步做了什么
 
@@ -99,7 +163,7 @@ cd 'D:\workstudy\大四\毕业论文\dialogue-act-classification'
 
 已实际通过：ZIP CRC、必需成员、UTF-8 解码、分隔符、预期行数、离线 SHA-256 比对，以及 `pip check` 依赖检查。无效 ZIP 和缺失必需文件会被程序拒绝。
 
-当前检查不等于逐条发言与标签对齐检查；这部分将在 Step 2 数据加载与探索中完成。
+最初 Step 1 的 ZIP 检查不包含逐句对齐；本轮新增的 `validate_data.py` 已补齐逐句对齐检查。
 
 ## 数据来源与版本
 
@@ -136,4 +200,4 @@ cd 'D:\workstudy\大四\毕业论文\dialogue-act-classification'
 
 ## 下一步
 
-Step 2：实现 `data_loader.py`，逐行读取对话和标签，检查发言与标签对齐，观察四种 Dialogue Act，并统计样本和类别分布。本次仅完成 Step 1。
+下一阶段开发 LSTM：复用现有标签映射、官方划分和统一评估，词表仅由训练集拟合，验证集选参。先完成无上下文 LSTM 以公平比较，再设计上下文实验；测试集不参与调参。当前尚未实现 LSTM、BERT 或上下文模型。

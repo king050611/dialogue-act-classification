@@ -5,3 +5,5 @@ data/raw/
 data/processed/*
 !data/processed/.gitkeep
 *.tmp
+artifacts/
+.cache/

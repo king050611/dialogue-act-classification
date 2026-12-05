@@ -1,0 +1,25 @@
+{
+  "status": "ACCEPTED",
+  "tests": 17,
+  "source_hashes_match": true,
+  "validation_configurations": 12,
+  "predictions_aligned": 7740,
+  "metrics_recomputed_from_saved_predictions": true,
+  "plots_visually_inspected": [
+    "reports/data/class_distribution.png",
+    "reports/data/sentence_lengths.png",
+    "reports/experiments/E01_svm/confusion_matrix.png"
+  ],
+  "limitations": [
+    "Official cross-split exact duplicates retained",
+    "Single seed; no confidence intervals",
+    "No semantic near-duplicate detection",
+    "LSTM/BERT/context models deferred"
+  ],
+  "commands": [
+    ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+    ".\\.venv\\Scripts\\python.exe scripts/validate_data.py",
+    ".\\.venv\\Scripts\\python.exe scripts/train_svm.py",
+    ".\\.venv\\Scripts\\python.exe scripts/predict_svm.py \"Can you help me?\" \"I promise I will come.\""
+  ]
+}

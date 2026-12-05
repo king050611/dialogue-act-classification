@@ -1,0 +1,147 @@
+{
+  "experiment": "E01_svm",
+  "name": "SVM Context-free Baseline",
+  "dataset": "DailyDialog",
+  "dataset_revision": "5214b2a66405abf87fd229e5c1007985501ffe3e",
+  "data_sha256": {
+    "train.zip": "c5179ab5a9a86a77b9d29114087c6b82cc4cb366abea25a43a0c24be761133f7",
+    "validation.zip": "1dbcb00a0b4fe709788ce6604b561ba76557c88fe41f049d7899287838f0ec6a",
+    "test.zip": "cfffc0bab93a3697c2562a9ee35c4533f0de2a93e86a4e4d3ea45cbde4bea00f"
+  },
+  "git_commit_sha": "e539e78c14911778c8e508c757899aeef8e9e29c",
+  "git_branch": "feature/stage1-svm-baseline",
+  "git_dirty": true,
+  "source_sha256": {
+    "requirements.txt": "f5dfbe1d90462acc0eb88c62c75bb52e7b2fb7145eb1160a1f10638f2c1e45db",
+    "scripts/predict_svm.py": "c735501afdd587dc6cb3d490b8ced64fddde7f0e8beb36922381dd4ddd343f31",
+    "scripts/train_svm.py": "7826e3a54eda8ca8ecf5552de8e548499760b078ab13155cab90e9af35e64645",
+    "scripts/validate_data.py": "790532e04bcc13b671f67e8380a1e579c556d0966fcc549a98f8d43905f1415d",
+    "src/__init__.py": "c023033d25188af78af588bb41339cd5644e244c238d5bd9cd83ef84399b9dfa",
+    "src/data/__init__.py": "7833e40b1a450a42846a3014c40e5473f58ed8f28ee52c7f0850f289f1f3290f",
+    "src/data/audit.py": "a65e4e803c1057433b0766e702082aabea9f2d5e7343567729e32f555e5aadcd",
+    "src/download_data.py": "019c130ac37a3a0463786dccb40f5ed9356194147eb8e9e960a41a6a4c87180e",
+    "src/evaluation/__init__.py": "1a5c706653e8d7ceaa2e84b57b81e7a62397ed535871abe572b4acf838f26a41",
+    "src/evaluation/plots.py": "f62cd70d0f8af3e67b645b162237695dd0085e477d4997a349df1c401c546093",
+    "src/models/__init__.py": "f277eaf30d8a67598b79522626d7e3830d7def15dc3ee12a8c15584ed1748980",
+    "src/models/svm.py": "737a1093f0b5fd2dd805060ddadbc30674bb9ca45e2ec2d1b3344c573609c16d",
+    "tests/test_data.py": "9b24a7328e77b5da72e5593e2d01d27a5ea660e22e9825d8924c8d555873c5ac",
+    "tests/test_evaluation.py": "c6adcef22d5577d7afa26b27a4caa045bd8e11e6c6c6a461db94622e65d91129",
+    "tests/test_svm.py": "323e9c24c2b9b19ce005263f2a646258bbb2ee044ccfedff522245cea45e7418"
+  },
+  "random_seed": 42,
+  "context_window": 0,
+  "python": "3.13.7",
+  "dependencies": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0"
+  },
+  "date": "2026-12-05T22:47:39.171086+08:00",
+  "model": {
+    "C": 1.0,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "class_weight": "balanced",
+    "lowercase": true,
+    "min_df": 2,
+    "max_df": 1.0,
+    "max_features": null,
+    "sublinear_tf": true,
+    "stop_words": null,
+    "random_state": 42,
+    "max_iter": 10000,
+    "token_pattern": "(?u)\\w+(?:['\u2019]\\w+)*|[^\\w\\s]"
+  },
+  "selection_rule": "Validation Macro F1 descending; exact ties: unigram before bigram, no class weights before balanced, lower C first.",
+  "selection_metric": "validation macro F1",
+  "selected_validation_metrics": {
+    "accuracy": 0.7873342421613583,
+    "macro_precision": 0.7458381891281551,
+    "macro_recall": 0.739318520614461,
+    "macro_f1": 0.7421641787790868,
+    "micro_f1": 0.7873342421613583,
+    "weighted_f1": 0.7852340668208179,
+    "label_names": [
+      "Inform",
+      "Question",
+      "Directive",
+      "Commissive"
+    ],
+    "n_samples": 8069,
+    "classification_report": {
+      "Inform": {
+        "precision": 0.7927396835246665,
+        "recall": 0.8176,
+        "f1-score": 0.8049779458097038,
+        "support": 3125.0
+      },
+      "Question": {
+        "precision": 0.9087764807609165,
+        "recall": 0.9367201426024956,
+        "f1-score": 0.9225367566381392,
+        "support": 2244.0
+      },
+      "Directive": {
+        "precision": 0.7324113048707156,
+        "recall": 0.6861971830985916,
+        "f1-score": 0.7085514834205934,
+        "support": 1775.0
+      },
+      "Commissive": {
+        "precision": 0.5494252873563218,
+        "recall": 0.5167567567567568,
+        "f1-score": 0.5325905292479108,
+        "support": 925.0
+      },
+      "accuracy": 0.7873342421613583,
+      "macro avg": {
+        "precision": 0.7458381891281551,
+        "recall": 0.739318520614461,
+        "f1-score": 0.7421641787790868,
+        "support": 8069.0
+      },
+      "weighted avg": {
+        "precision": 0.7838461260121697,
+        "recall": 0.7873342421613583,
+        "f1-score": 0.7852340668208179,
+        "support": 8069.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2555,
+        47,
+        252,
+        271
+      ],
+      [
+        23,
+        2102,
+        101,
+        18
+      ],
+      [
+        310,
+        144,
+        1218,
+        103
+      ],
+      [
+        335,
+        20,
+        92,
+        478
+      ]
+    ]
+  },
+  "search_fit_seconds": 122.6062364000245,
+  "selected_fit_seconds": 5.938086500005738,
+  "training_policy": "Fit train only. Keep selected fitted pipeline; no train+validation refit.",
+  "tokenization": "Regex retains one-character words, contractions and punctuation. Original spaced contractions are not reconstructed.",
+  "feature_fit_split": "train",
+  "configuration_frozen_before_test": true
+}

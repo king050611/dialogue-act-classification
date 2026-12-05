@@ -1,0 +1,80 @@
+{
+  "accuracy": 0.7873342421613583,
+  "macro_precision": 0.7458381891281551,
+  "macro_recall": 0.739318520614461,
+  "macro_f1": 0.7421641787790868,
+  "micro_f1": 0.7873342421613583,
+  "weighted_f1": 0.7852340668208179,
+  "label_names": [
+    "Inform",
+    "Question",
+    "Directive",
+    "Commissive"
+  ],
+  "n_samples": 8069,
+  "classification_report": {
+    "Inform": {
+      "precision": 0.7927396835246665,
+      "recall": 0.8176,
+      "f1-score": 0.8049779458097038,
+      "support": 3125.0
+    },
+    "Question": {
+      "precision": 0.9087764807609165,
+      "recall": 0.9367201426024956,
+      "f1-score": 0.9225367566381392,
+      "support": 2244.0
+    },
+    "Directive": {
+      "precision": 0.7324113048707156,
+      "recall": 0.6861971830985916,
+      "f1-score": 0.7085514834205934,
+      "support": 1775.0
+    },
+    "Commissive": {
+      "precision": 0.5494252873563218,
+      "recall": 0.5167567567567568,
+      "f1-score": 0.5325905292479108,
+      "support": 925.0
+    },
+    "accuracy": 0.7873342421613583,
+    "macro avg": {
+      "precision": 0.7458381891281551,
+      "recall": 0.739318520614461,
+      "f1-score": 0.7421641787790868,
+      "support": 8069.0
+    },
+    "weighted avg": {
+      "precision": 0.7838461260121697,
+      "recall": 0.7873342421613583,
+      "f1-score": 0.7852340668208179,
+      "support": 8069.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      2555,
+      47,
+      252,
+      271
+    ],
+    [
+      23,
+      2102,
+      101,
+      18
+    ],
+    [
+      310,
+      144,
+      1218,
+      103
+    ],
+    [
+      335,
+      20,
+      92,
+      478
+    ]
+  ]
+}

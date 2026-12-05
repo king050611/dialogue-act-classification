@@ -1,0 +1,22 @@
+test_bad_alignment_empty_label_delimiter (test_data.DataTests.test_bad_alignment_empty_label_delimiter) ... ok
+test_duplicate_audit_does_not_reassign (test_data.DataTests.test_duplicate_audit_does_not_reassign) ... ok
+test_mapping (test_data.DataTests.test_mapping) ... ok
+test_preserve_text_and_order (test_data.DataTests.test_preserve_text_and_order) ... ok
+test_processed_roundtrip (test_data.DataTests.test_processed_roundtrip) ... ok
+test_real_archives_deterministic (test_data.DataTests.test_real_archives_deterministic) ... ok
+test_wrong_assignment_and_order_rejected (test_data.DataTests.test_wrong_assignment_and_order_rejected) ... ok
+test_exports (test_evaluation.EvaluationTests.test_exports) ... ok
+test_invalid_inputs (test_evaluation.EvaluationTests.test_invalid_inputs) ... ok
+test_missing_prediction_class_and_matrix (test_evaluation.EvaluationTests.test_missing_prediction_class_and_matrix) ... ok
+test_perfect (test_evaluation.EvaluationTests.test_perfect) ... ok
+test_wrong (test_evaluation.EvaluationTests.test_wrong) ... ok
+test_empty_inputs (test_svm.SVMTests.test_empty_inputs) ... ok
+test_persistence (test_svm.SVMTests.test_persistence) ... ok
+test_predict_and_unknown_words (test_svm.SVMTests.test_predict_and_unknown_words) ... ok
+test_tokenization (test_svm.SVMTests.test_tokenization) ... ok
+test_training_vocabulary_only (test_svm.SVMTests.test_training_vocabulary_only) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.274s
+
+OK
